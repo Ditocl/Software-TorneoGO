@@ -17,6 +17,7 @@ public class TorneoDAO {
         PreparedStatement psT_liga = con.prepareStatement(t_liga);
         PreparedStatement psT_relampago = con.prepareStatement(t_relampago);
 
+        return List.of();
     }
 
     public static void addTorneo() {
