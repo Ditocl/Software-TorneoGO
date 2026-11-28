@@ -7,7 +7,7 @@ CREATE TABLE TORNEO (
     fecha_inicio DATE NOT NULL,
     fk_org VARCHAR(8),
     fk_est NUMERIC(1),
-    fk_cat NUMERIC
+    fk_cat NUMERIC(1)
 );
 
 CREATE TABLE T_RELAMPAGO (
@@ -38,5 +38,17 @@ CREATE TABLE ORGANIZADOR (
     correo_org VARCHAR(320) NOT NULL
 );
 
-INSERT INTO CATEGORIA VALUES (1,"Juvenil"), (2, "Adulto"), (3,"Senior");
+ALTER TABLE TORNEO ADD FOREIGN KEY (fk_org) REFERENCES ORGANIZADOR(id_org);
+ALTER TABLE TORNEO ADD FOREIGN KEY (fk_est) REFERENCES ESTADO_TOR(id_est);
+ALTER TABLE TORNEO ADD FOREIGN KEY (fk_cat) REFERENCES CATEGORIA(id_cat);
+
+INSERT INTO CATEGORIA VALUES (1,"Juvenil"),
+                             (2, "Adulto"),
+                             (3,"Senior");
+
+INSERT INTO ESTADO_TOR VALUES (1, "Planificado"),
+                              (2, "Inscripciones Abiertas"),
+                              (3, "En curso"),
+                              (4, "Finalizado")
+
 
