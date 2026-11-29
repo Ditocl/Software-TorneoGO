@@ -46,7 +46,7 @@ CREATE TABLE INSCRIPCION (
     fk_est_insc NUMERIC(1) NOT NULL
 );
 
-CREATE TABLE ESTADO_INSCR (
+CREATE TABLE ESTADO_INSC (
     id_est_insc NUMERIC(1) PRIMARY KEY,
     desc_estado_insc VARCHAR(10)
 );
@@ -66,7 +66,7 @@ ALTER TABLE T_LIGA ADD CONSTRAINT pk_tor_lig FOREIGN KEY (pk_torneo) REFERENCES 
 
 ALTER TABLE INSCRIPCION ADD CONSTRAINT fk_equipo_insc FOREIGN KEY (fk_equipo) REFERENCES EQUIPO(id_equipo);
 ALTER TABLE INSCRIPCION ADD CONSTRAINT fk_tor_insc FOREIGN KEY (fk_tor) REFERENCES TORNEO(id_torneo);
-ALTER TABLE INSCRIPCION ADD CONSTRAINT fk_est_insc FOREIGN KEY (fk_estado_insc) REFERENCES ESTADO_INSCR(id_est_insc);
+ALTER TABLE INSCRIPCION ADD CONSTRAINT fk_est_insc FOREIGN KEY (fk_est_insc) REFERENCES ESTADO_INSC(id_est_insc);
 
 ALTER TABLE ORGANIZADOR ADD CONSTRAINT uq_correo_org UNIQUE (correo_org);
 
@@ -77,7 +77,7 @@ INSERT INTO CATEGORIA VALUES (1,"Juvenil"),
 INSERT INTO ESTADO_TOR VALUES (1, "Planificado"),
                               (2, "Inscripciones Abiertas"),
                               (3, "En curso"),
-                              (4, "Finalizado")
+                              (4, "Finalizado");
 
 INSERT INTO ESTADO_INSC VALUES (1, 'Pendiente'), (2, 'Confirmada'), (3,'Cancelada');
 
