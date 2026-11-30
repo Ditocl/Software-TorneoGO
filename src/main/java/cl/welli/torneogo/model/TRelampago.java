@@ -3,7 +3,34 @@ package cl.welli.torneogo.model;
 import java.sql.Date;
 
 public class TRelampago extends Torneo {
-    public TRelampago(String id, String nombre, Date fechaInicio, String organizador, int estado, int categoria) {
+    private int cantCanchas;
+    private int horasCanchas;
+
+    public TRelampago(String id, String nombre, Date fechaInicio, String organizador, int estado, int categoria,int cantCanchas,int horasCanchas) {
         super(id, nombre, fechaInicio, organizador, estado, categoria);
+        this.cantCanchas = cantCanchas;
+        this.horasCanchas = horasCanchas;
+    }
+
+    public int getCantCanchas() {
+        return cantCanchas;
+    }
+
+    public int getHorasCanchas() {
+        return horasCanchas;
+    }
+
+    @Override
+    public String toString() {
+        return "TRelampago{" +
+                "id='" + id  +
+                ", nombre='" + nombre +
+                ", fechaInicio=" + fechaInicio +
+                ", organizador='" + organizador +
+                ", estado=" + estado +
+                ", categoria=" + categoria +
+                ", cantCanchas=" + cantCanchas +
+                ", horasCancha=" + horasCanchas +
+                '}';
     }
 }
