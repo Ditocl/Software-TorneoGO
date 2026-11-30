@@ -25,7 +25,7 @@ public class TorneoDAO {
         List<Torneo> t_liga = new ArrayList<>();
         List<Torneo> t_relampago = new ArrayList<>();
 
-
+//torneo liga
         while (rsT_liga.next()) {
             String id_torneo = rsT_liga.getString("id_torneo");
             String nombre_torneo = rsT_liga.getString("nombre_torneo");
@@ -33,10 +33,12 @@ public class TorneoDAO {
             String fk_org = rsT_liga.getString("fk_org");
             int fk_est = rsT_liga.getInt("fk_est");
             int fk_cat = rsT_liga.getInt("fk_cat");
+            int jornadas = rsT_liga.getInt("jornadas");
+            int arbitros = rsT_liga.getInt("arbitros");
 
-            t_liga.add(new TLiga(id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat));
+            t_liga.add(new TLiga(id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat, jornadas, arbitros));
         }
-
+//torneo relampago
         while (rsT_relampago.next()) {
             String id_torneo = rsT_relampago.getString("id_torneo");
             String nombre_torneo = rsT_relampago.getString("nombre_torneo");
@@ -44,8 +46,10 @@ public class TorneoDAO {
             String fk_org = rsT_relampago.getString("fk_org");
             int fk_est = rsT_relampago.getInt("fk_est");
             int fk_cat = rsT_relampago.getInt("fk_cat");
+            int cant_canchas = rsT_relampago.getInt("cant_canchas");
+            int horas_cancha = rsT_relampago.getInt("horas_cancha");
 
-            t_relampago.add(new TRelampago(id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat));
+            t_relampago.add(new TRelampago(id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat, cant_canchas, horas_cancha));
         }
 
         torneos.add(t_liga);
@@ -53,6 +57,38 @@ public class TorneoDAO {
         return torneos;
     }
 
-    public static void addTorneo() {
+    public static void addTorneo(Torneo t) throws Exception {
+        Connection con = DBConnect.getDB();
+
+            //datos comunes a tabla torneo
+            String sqlTorneo = "INSERT INTO TORNEO (id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat) VALUES (?, ?, ?, ?, ?, ?)";
+            PreparedStatement ps = con.prepareStatement(sqlTorneo);
+            ps.setString(1, t.getId());
+            ps.setString(2, t.getNombre());
+            ps.setDate(3, t.getFechaInicio());
+            ps.setString(4, t.getOrganizador());
+            ps.setInt(5, t.getEstado());
+            ps.setInt(6, t.getCategoria());
+            ps.executeUpdate();
+            //si es liga -> a la tabla liga
+            if (t instanceof TLiga) {
+                TLiga liga = (TLiga) t;
+                String sqlLiga = "INSERT INTO T_LIGA (pk_torneo, jornadas, arbitros) VALUES (?, ?, ?)";
+                PreparedStatement psLiga = con.prepareStatement(sqlLiga);
+                psLiga.setString(1, liga.getId());
+                psLiga.setInt(2, liga.getJornadas());
+                psLiga.setInt(3, liga.getArbitros());
+                psLiga.executeUpdate();
+              //si es relampago -> a la tabla relampago
+            } else if (t instanceof TRelampago) {
+                TRelampago rel = (TRelampago) t;
+                String sqlRel = "INSERT INTO T_RELAMPAGO (pk_torneo, cant_canchas, horas_cancha) VALUES (?, ?, ?)";
+                PreparedStatement psRel = con.prepareStatement(sqlRel);
+                psRel.setString(1, rel.getId());
+                psRel.setInt(2, rel.getCantCanchas());
+                psRel.setInt(3, rel.getHorasCanchas());
+                psRel.executeUpdate();
+            }
+
     }
 }
