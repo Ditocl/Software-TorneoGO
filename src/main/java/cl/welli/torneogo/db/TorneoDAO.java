@@ -91,4 +91,22 @@ public class TorneoDAO {
             }
 
     }
+
+    public static void removeTorneo(Torneo t) throws Exception {
+        Connection con = DBConnect.getDB();
+        String sqlDel = "DELETE FROM TORNEO WHERE id_torneo = ?";
+        String sqlDel_liga = "DELETE FROM T_LIGA WHERE pk_torneo = ?";
+        String sqlDel_rel = "DELETE FROM T_RELAMPAGO WHERE pk_torneo = ?";
+        PreparedStatement psDel = con.prepareStatement(sqlDel);
+        if (t instanceof TLiga) {
+            PreparedStatement psDel_liga = con.prepareStatement(sqlDel_liga);
+            psDel_liga.setString(1,t.getId());
+            psDel_liga.executeUpdate();
+        } else if (t instanceof TRelampago) {
+            PreparedStatement psDel_rel = con.prepareStatement(sqlDel_rel);
+            psDel_rel.setString(1,t.getId());
+            psDel_rel.executeUpdate();
+        }
+        psDel.executeUpdate();
+    }
 }
