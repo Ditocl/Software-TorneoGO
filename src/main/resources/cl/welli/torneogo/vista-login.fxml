@@ -19,7 +19,6 @@
    </padding>
    <children>
 
-      <!-- ===================== LOGIN ORGANIZADOR ===================== -->
       <TitledPane collapsible="false" prefWidth="400.0" text="Iniciar sesión (Organizador)">
          <content>
             <VBox spacing="10.0">
@@ -49,7 +48,6 @@
          </content>
       </TitledPane>
 
-      <!-- ===================== INSCRIBIR EQUIPO ===================== -->
       <TitledPane collapsible="false" prefWidth="400.0" text="Inscribir equipo">
          <content>
             <VBox spacing="10.0">
