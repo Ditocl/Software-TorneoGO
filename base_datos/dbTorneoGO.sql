@@ -1,25 +1,27 @@
-CREATE DATABASE TEST;
-USE TEST;
+CREATE DATABASE IF EXISTS torneogo;
+CREATE DATABASE torneogo;
+USE torneogo;
 
 CREATE TABLE TORNEO (
     id_torneo VARCHAR(8) PRIMARY KEY,
-    nombre_torneo VARCHAR(20) NOT NULL,
+    nombre_torneo VARCHAR(50) NOT NULL,
     fecha_inicio DATE NOT NULL,
-    fk_org VARCHAR(8),
-    fk_est NUMERIC(1),
-    fk_cat NUMERIC(1)
+    cant_equipos NUMERIC(2) NOT NULL CHECK (cant_equipos BETWEEN 4 AND 32),
+    fk_org VARCHAR(8) NOT NULL ,
+    fk_est NUMERIC(1) NOT NULL ,
+    fk_cat NUMERIC(1) NOT NULL
 );
 
 CREATE TABLE T_RELAMPAGO (
     pk_torneo VARCHAR(8) PRIMARY KEY,
-    cant_canchas NUMERIC(1),
-    horas_cancha NUMERIC(2)
+    cant_canchas NUMERIC(1) NOT NULL CHECK (cant_canchas BETWEEN 1 AND 6),
+    horas_cancha NUMERIC(2) NOT NULL CHECK (horas_cancha BETWEEN 2 AND 12)
 );
 
 CREATE TABLE T_LIGA (
     pk_torneo VARCHAR(8) PRIMARY KEY,
-    jornadas NUMERIC(2) NOT NULL,
-    arbitros NUMERIC(1) NOT NULL
+    jornadas NUMERIC(2) NOT NULL CHECK (jornadas BETWEEN 3 AND 20),
+    arbitros NUMERIC(1) NOT NULLCHECK (arbitros BETWEEN 1 AND 4)
 );
 
 CREATE TABLE CATEGORIA (
@@ -34,7 +36,7 @@ CREATE TABLE ESTADO_TOR (
 
 CREATE TABLE ORGANIZADOR (
     id_org VARCHAR(8) PRIMARY KEY,
-    nombre_org VARCHAR(20) NOT NULL,
+    nombre_org VARCHAR(60) NOT NULL,
     correo_org VARCHAR(320) NOT NULL
 );
 
