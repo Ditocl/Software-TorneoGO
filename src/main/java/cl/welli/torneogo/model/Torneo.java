@@ -1,6 +1,8 @@
 package cl.welli.torneogo.model;
 
 import java.sql.Date;
+import java.sql.Time;
+import java.time.LocalTime;
 
 public abstract class Torneo {
     String id;
@@ -40,7 +42,9 @@ public abstract class Torneo {
     }
 
     public void setFechaInicio(Date fechaInicio) {
-        this.fechaInicio = fechaInicio;
+        if (fechaInicio.before(Time.valueOf(LocalTime.now()))) {
+            throw new IllegalArgumentException("La fecha debe ser posterior a hoy");
+        }
     }
 
     public String getOrganizador() {
@@ -65,5 +69,12 @@ public abstract class Torneo {
 
     public void setCategoria(int categoria) {
         this.categoria = categoria;
+    }
+
+    public abstract double calcularCosto();
+    public abstract String getTipo();
+
+    public boolean perteneceA(Organizador o) {
+        return this.organizador.equals(o.id_org);
     }
 }
