@@ -1,5 +1,7 @@
-package cl.welli.torneogo.db;
+package cl.welli.torneogo.dao;
 
+import cl.welli.torneogo.db.DBConnect;
+import cl.welli.torneogo.model.Organizador;
 import cl.welli.torneogo.model.TLiga;
 import cl.welli.torneogo.model.TRelampago;
 import cl.welli.torneogo.model.Torneo;
@@ -9,7 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TorneoDAO {
-    public static List<List<Torneo>> getTorneos() throws Exception {
+    public List<Organizador> getOrganizadores() throws Exception {
+        return List.of();
+    }
+    /** @return Devuelve los torneos en una Lista de Listas que contienen los dos tipos de torneo en el siguiente formato [[Ligas...], [Relampago...]]*/
+    public List<List<Torneo>> getTorneos() throws Exception {
         String sqlT_liga = "SELECT id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat, jornadas, arbitros FROM TORNEO INNER JOIN T_LIGA ON t_liga.pk_torneo = torneo.id_torneo";
         String sqlT_relampago = "SELECT id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat, cant_canchas, horas_cancha FROM TORNEO INNER JOIN T_RELAMPAGO ON t_relampago.pk_torneo = torneo.id_torneo";
         List<List<Torneo>> torneos = new ArrayList<>();
@@ -53,14 +59,12 @@ public class TorneoDAO {
 
             torneos.add(t_liga);
             torneos.add(t_relampago);
-        } catch (Exception e) {
-            throw new Exception();
         }
 
         return torneos;
     }
 
-    public static void addTorneo(Torneo t) throws Exception {
+    public void addTorneo(Torneo t) throws Exception {
 
             //datos comunes a tabla torneo
             String sqlTorneo = "INSERT INTO TORNEO (id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat) VALUES (?, ?, ?, ?, ?, ?)";
@@ -82,15 +86,13 @@ public class TorneoDAO {
                 psTorneo.setInt(6, t.getCategoria());
                 psTorneo.executeUpdate();
                 //si es liga -> a la tabla liga
-                if (t instanceof TLiga) {
-                    TLiga liga = (TLiga) t;
+                if (t instanceof TLiga liga) {
                     psTipo.setString(1, liga.getId());
                     psTipo.setInt(2, liga.getJornadas());
                     psTipo.setInt(3, liga.getArbitros());
                     psTipo.executeUpdate();
                     //si es relampago -> a la tabla relampago
-                } else if (t instanceof TRelampago) {
-                    TRelampago rel = (TRelampago) t;
+                } else if (t instanceof TRelampago rel) {
                     psTipo.setString(1, rel.getId());
                     psTipo.setInt(2, rel.getCantCanchas());
                     psTipo.setInt(3, rel.getHorasCanchas());
@@ -100,7 +102,7 @@ public class TorneoDAO {
 
     }
 
-    public static void removeTorneo(Torneo t) throws Exception {
+    public void removeTorneo(Torneo t) throws Exception {
         String sqlDel = "DELETE FROM TORNEO WHERE id_torneo = ?";
         String sqlTorneo = "";
         if (t instanceof TLiga) {
@@ -112,14 +114,11 @@ public class TorneoDAO {
         try (Connection con = DBConnect.getDB();
              PreparedStatement psDel = con.prepareStatement(sqlDel);
              PreparedStatement psTorneo = con.prepareStatement(sqlTorneo);) {
-            if (t instanceof TLiga) {
-                psTorneo.setString(1,t.getId());
-                psTorneo.executeUpdate();
-            } else if (t instanceof TRelampago) {
-                psTorneo.setString(1,t.getId());
-                psTorneo.executeUpdate();
+             psTorneo.setString(1,t.getId());
+             psDel.setString(1,t.getId());
+             psTorneo.executeUpdate();
+             psDel.executeUpdate();
             }
-            psDel.executeUpdate();
         }
     }
-}
+
