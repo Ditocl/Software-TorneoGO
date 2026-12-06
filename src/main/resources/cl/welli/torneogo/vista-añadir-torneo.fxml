@@ -1,186 +1,193 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="760.0" prefWidth="980.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.welli.torneogo.controller.AddTorneoController">
-   <stylesheets>
-      <URL value="@../../../../../../../../../Downloads/futbol.css" />
-   </stylesheets>
+<BorderPane prefHeight="720.0" prefWidth="1250.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.welli.torneogo.controller.AddTorneoController">
 
-   <!-- ===================== BARRA SUPERIOR (MARCADOR) ===================== -->
-   <top>
-      <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="marcador">
-         <children>
-            <Label styleClass="marcador-logo" text="TORNEO" />
-            <Label styleClass="marcador-logo-acento" text="GO" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Label styleClass="marcador-seccion" text="Añadir torneo" />
-         </children>
-      </HBox>
-   </top>
-
-   <center>
-      <VBox spacing="18.0">
-         <padding>
-            <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
-         </padding>
-         <children>
-
-            <!-- ===================== ARRIBA: FORMULARIO ===================== -->
-            <VBox spacing="12.0" styleClass="tarjeta">
+   <left>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="490.0">
+         <BorderPane.margin>
+            <Insets bottom="15.0" left="15.0" right="10.0" top="15.0" />
+         </BorderPane.margin>
+         <content>
+            <VBox spacing="10.0">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
                <children>
-                  <Label styleClass="tarjeta-titulo" text="Datos del torneo" />
-                  <Pane styleClass="linea-cal" />
 
-                  <GridPane hgap="12.0" vgap="10.0">
-                     <columnConstraints>
-                        <ColumnConstraints minWidth="110.0" />
-                        <ColumnConstraints hgrow="ALWAYS" />
-                        <ColumnConstraints minWidth="110.0" />
-                        <ColumnConstraints hgrow="ALWAYS" />
-                     </columnConstraints>
-                     <children>
-                        <Label styleClass="campo-etiqueta" text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <TextField fx:id="txtNombre" promptText="Máx. 20 caracteres" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                        <Label styleClass="campo-etiqueta" text="Fecha inicio" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                        <DatePicker fx:id="dpFechaInicio" maxWidth="Infinity" promptText="Elegir fecha" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
-                        <Label styleClass="campo-etiqueta" text="Organizador" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <ComboBox fx:id="cbOrganizador" maxWidth="Infinity" promptText="Elegir organizador" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <Label styleClass="campo-etiqueta" text="Estado" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                        <ComboBox fx:id="cbEstado" maxWidth="Infinity" promptText="Elegir estado" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-
-                        <Label styleClass="campo-etiqueta" text="Categoría" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                        <ComboBox fx:id="cbCategoria" maxWidth="Infinity" promptText="Elegir categoría" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <Label styleClass="campo-etiqueta" text="Tipo de torneo" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                        <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Liga o Relámpago" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-                     </children>
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
-                  </GridPane>
-
-                  <!-- Datos propios de cada tipo -->
-                  <HBox spacing="12.0">
-                     <children>
-                        <VBox fx:id="boxLiga" spacing="8.0" styleClass="sub-tarjeta" HBox.hgrow="ALWAYS">
+                  <TitledPane collapsible="false" text="Datos del Torneo">
+                     <content>
+                        <VBox spacing="10.0">
                            <children>
-                              <Label styleClass="sub-titulo" text="Solo si es LIGA" />
+                              <GridPane hgap="10.0" vgap="8.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="110.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="32.0" />
+                                    <RowConstraints minHeight="32.0" />
+                                    <RowConstraints minHeight="32.0" />
+                                    <RowConstraints minHeight="32.0" />
+                                    <RowConstraints minHeight="32.0" />
+                                    <RowConstraints minHeight="32.0" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Liga o Relámpago" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                    <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtNombre" promptText="Máx. 20 caracteres" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label text="Fecha inicio:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                    <DatePicker fx:id="dpFechaInicio" maxWidth="Infinity" promptText="Elegir fecha" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                    <Label text="Organizador:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <ComboBox fx:id="cbOrganizador" maxWidth="Infinity" promptText="Seleccione un organizador..." GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                    <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <ComboBox fx:id="cbEstado" maxWidth="Infinity" promptText="Elegir estado" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                                    <Label text="Categoría:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                    <ComboBox fx:id="cbCategoria" maxWidth="Infinity" promptText="Elegir categoría" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </VBox>
+                     </content>
+                  </TitledPane>
+
+
+                  <TitledPane collapsible="false" text="Opciones Liga">
+                     <content>
+                        <VBox fx:id="boxLiga">
+                           <children>
                               <HBox alignment="CENTER_LEFT" spacing="10.0">
                                  <children>
-                                    <Label styleClass="campo-etiqueta" text="Jornadas" />
+                                    <Label text="Jornadas:" />
                                     <TextField fx:id="txtJornadas" prefWidth="80.0" promptText="Ej: 10" />
-                                    <Label styleClass="campo-etiqueta" text="Árbitros" />
+                                    <Label text="Árbitros:" />
                                     <TextField fx:id="txtArbitros" prefWidth="80.0" promptText="Ej: 3" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
-                        <VBox fx:id="boxRelampago" spacing="8.0" styleClass="sub-tarjeta" HBox.hgrow="ALWAYS">
+                     </content>
+                  </TitledPane>
+
+
+                  <TitledPane collapsible="false" text="Opciones Relámpago">
+                     <content>
+                        <VBox fx:id="boxRelampago">
                            <children>
-                              <Label styleClass="sub-titulo" text="Solo si es RELÁMPAGO" />
                               <HBox alignment="CENTER_LEFT" spacing="10.0">
                                  <children>
-                                    <Label styleClass="campo-etiqueta" text="Canchas" />
+                                    <Label text="Canchas:" />
                                     <TextField fx:id="txtCantCanchas" prefWidth="80.0" promptText="Ej: 4" />
-                                    <Label styleClass="campo-etiqueta" text="Horas por cancha" />
+                                    <Label text="Horas por cancha:" />
                                     <TextField fx:id="txtHorasCancha" prefWidth="80.0" promptText="Ej: 2" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
-                     </children>
-                  </HBox>
+                     </content>
+                  </TitledPane>
 
-                  <HBox alignment="CENTER_RIGHT" spacing="10.0">
-                     <children>
-                        <Button fx:id="btnLimpiar" styleClass="boton-secundario" text="Limpiar" />
-                        <Button fx:id="btnGuardar" defaultButton="true" styleClass="boton-principal" text="Guardar torneo" />
-                     </children>
-                  </HBox>
+                  <Button fx:id="btnGuardar" defaultButton="true" maxWidth="Infinity" text="Agregar Torneo" />
+                  <Button fx:id="btnLimpiar" maxWidth="Infinity" text="Limpiar" />
                </children>
             </VBox>
+         </content>
+      </ScrollPane>
+   </left>
 
-            <!-- ===================== ABAJO: TABLAS ===================== -->
-            <VBox spacing="10.0" styleClass="tarjeta" VBox.vgrow="ALWAYS">
+
+   <center>
+      <VBox spacing="10.0">
+         <BorderPane.margin>
+            <Insets bottom="15.0" left="10.0" right="15.0" top="15.0" />
+         </BorderPane.margin>
+         <children>
+            <TabPane fx:id="tabTorneos" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+               <tabs>
+
+                  <Tab text="Torneos liga">
+                     <content>
+                        <TableView fx:id="tblLiga">
+                           <columns>
+                              <TableColumn fx:id="colLigaId" text="ID" />
+                              <TableColumn fx:id="colLigaNombre" text="Nombre" />
+                              <TableColumn fx:id="colLigaFecha" text="Fecha inicio" />
+                              <TableColumn fx:id="colLigaOrganizador" text="Organizador" />
+                              <TableColumn fx:id="colLigaEstado" text="Estado" />
+                              <TableColumn fx:id="colLigaCategoria" text="Categoría" />
+                              <TableColumn fx:id="colLigaJornadas" text="Jornadas" />
+                              <TableColumn fx:id="colLigaArbitros" text="Árbitros" />
+                           </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                           <placeholder>
+                              <Label text="No hay torneos de liga registrados." />
+                           </placeholder>
+                        </TableView>
+                     </content>
+                  </Tab>
+
+                  <Tab text="Torneos relámpago">
+                     <content>
+                        <TableView fx:id="tblRelampago">
+                           <columns>
+                              <TableColumn fx:id="colRelId" text="ID" />
+                              <TableColumn fx:id="colRelNombre" text="Nombre" />
+                              <TableColumn fx:id="colRelFecha" text="Fecha inicio" />
+                              <TableColumn fx:id="colRelOrganizador" text="Organizador" />
+                              <TableColumn fx:id="colRelEstado" text="Estado" />
+                              <TableColumn fx:id="colRelCategoria" text="Categoría" />
+                              <TableColumn fx:id="colRelCanchas" text="Canchas" />
+                              <TableColumn fx:id="colRelHoras" text="Horas por cancha" />
+                           </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                           <placeholder>
+                              <Label text="No hay torneos relámpago registrados." />
+                           </placeholder>
+                        </TableView>
+                     </content>
+                  </Tab>
+
+               </tabs>
+            </TabPane>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
                <children>
-                  <Label styleClass="tarjeta-titulo" text="Torneos registrados" />
-                  <Pane styleClass="linea-cal" />
-
-                  <TabPane fx:id="tabTorneos" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
-                     <tabs>
-
-                        <Tab text="Torneos liga">
-                           <content>
-                              <TableView fx:id="tblLiga">
-                                 <columns>
-                                    <TableColumn fx:id="colLigaId" text="ID" />
-                                    <TableColumn fx:id="colLigaNombre" text="Nombre" />
-                                    <TableColumn fx:id="colLigaFecha" text="Fecha inicio" />
-                                    <TableColumn fx:id="colLigaOrganizador" text="Organizador" />
-                                    <TableColumn fx:id="colLigaEstado" text="Estado" />
-                                    <TableColumn fx:id="colLigaCategoria" text="Categoría" />
-                                    <TableColumn fx:id="colLigaJornadas" text="Jornadas" />
-                                    <TableColumn fx:id="colLigaArbitros" text="Árbitros" />
-                                 </columns>
-                                 <columnResizePolicy>
-                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                                 </columnResizePolicy>
-                                 <placeholder>
-                                    <Label text="Todavía no hay torneos de liga" />
-                                 </placeholder>
-                              </TableView>
-                           </content>
-                        </Tab>
-
-                        <Tab text="Torneos relámpago">
-                           <content>
-                              <TableView fx:id="tblRelampago">
-                                 <columns>
-                                    <TableColumn fx:id="colRelId" text="ID" />
-                                    <TableColumn fx:id="colRelNombre" text="Nombre" />
-                                    <TableColumn fx:id="colRelFecha" text="Fecha inicio" />
-                                    <TableColumn fx:id="colRelOrganizador" text="Organizador" />
-                                    <TableColumn fx:id="colRelEstado" text="Estado" />
-                                    <TableColumn fx:id="colRelCategoria" text="Categoría" />
-                                    <TableColumn fx:id="colRelCanchas" text="Canchas" />
-                                    <TableColumn fx:id="colRelHoras" text="Horas por cancha" />
-                                 </columns>
-                                 <columnResizePolicy>
-                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                                 </columnResizePolicy>
-                                 <placeholder>
-                                    <Label text="Todavía no hay torneos relámpago" />
-                                 </placeholder>
-                              </TableView>
-                           </content>
-                        </Tab>
-
-                     </tabs>
-                  </TabPane>
+                  <Label fx:id="lblMensaje" textFill="RED" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnEditar" prefWidth="125.0" text="Editar" />
+                  <Button fx:id="btnBorrar" prefWidth="125.0" text="Borrar" />
                </children>
-            </VBox>
-
+            </HBox>
          </children>
       </VBox>
    </center>
