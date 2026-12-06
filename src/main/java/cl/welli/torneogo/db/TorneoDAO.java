@@ -53,61 +53,73 @@ public class TorneoDAO {
 
             torneos.add(t_liga);
             torneos.add(t_relampago);
+        } catch (Exception e) {
+            throw new Exception();
         }
 
         return torneos;
     }
 
     public static void addTorneo(Torneo t) throws Exception {
-        Connection con = DBConnect.getDB();
 
             //datos comunes a tabla torneo
             String sqlTorneo = "INSERT INTO TORNEO (id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat) VALUES (?, ?, ?, ?, ?, ?)";
-            PreparedStatement ps = con.prepareStatement(sqlTorneo);
-            ps.setString(1, t.getId());
-            ps.setString(2, t.getNombre());
-            ps.setDate(3, t.getFechaInicio());
-            ps.setString(4, t.getOrganizador());
-            ps.setInt(5, t.getEstado());
-            ps.setInt(6, t.getCategoria());
-            ps.executeUpdate();
-            //si es liga -> a la tabla liga
+            String sqlTipo = "";
             if (t instanceof TLiga) {
-                TLiga liga = (TLiga) t;
-                String sqlLiga = "INSERT INTO T_LIGA (pk_torneo, jornadas, arbitros) VALUES (?, ?, ?)";
-                PreparedStatement psLiga = con.prepareStatement(sqlLiga);
-                psLiga.setString(1, liga.getId());
-                psLiga.setInt(2, liga.getJornadas());
-                psLiga.setInt(3, liga.getArbitros());
-                psLiga.executeUpdate();
-              //si es relampago -> a la tabla relampago
+                sqlTipo = "INSERT INTO T_LIGA (pk_torneo, jornadas, arbitros) VALUES (?, ?, ?)";
             } else if (t instanceof TRelampago) {
-                TRelampago rel = (TRelampago) t;
-                String sqlRel = "INSERT INTO T_RELAMPAGO (pk_torneo, cant_canchas, horas_cancha) VALUES (?, ?, ?)";
-                PreparedStatement psRel = con.prepareStatement(sqlRel);
-                psRel.setString(1, rel.getId());
-                psRel.setInt(2, rel.getCantCanchas());
-                psRel.setInt(3, rel.getHorasCanchas());
-                psRel.executeUpdate();
+                sqlTipo = "INSERT INTO T_RELAMPAGO (pk_torneo, cant_canchas, horas_cancha) VALUES (?, ?, ?)";
+            }
+
+            try (Connection con = DBConnect.getDB();
+            PreparedStatement psTorneo = con.prepareStatement(sqlTorneo);
+            PreparedStatement psTipo = con.prepareStatement(sqlTipo)) {
+                psTorneo.setString(1, t.getId());
+                psTorneo.setString(2, t.getNombre());
+                psTorneo.setDate(3, t.getFechaInicio());
+                psTorneo.setString(4, t.getOrganizador());
+                psTorneo.setInt(5, t.getEstado());
+                psTorneo.setInt(6, t.getCategoria());
+                psTorneo.executeUpdate();
+                //si es liga -> a la tabla liga
+                if (t instanceof TLiga) {
+                    TLiga liga = (TLiga) t;
+                    psTipo.setString(1, liga.getId());
+                    psTipo.setInt(2, liga.getJornadas());
+                    psTipo.setInt(3, liga.getArbitros());
+                    psTipo.executeUpdate();
+                    //si es relampago -> a la tabla relampago
+                } else if (t instanceof TRelampago) {
+                    TRelampago rel = (TRelampago) t;
+                    psTipo.setString(1, rel.getId());
+                    psTipo.setInt(2, rel.getCantCanchas());
+                    psTipo.setInt(3, rel.getHorasCanchas());
+                    psTipo.executeUpdate();
+                }
             }
 
     }
 
     public static void removeTorneo(Torneo t) throws Exception {
-        Connection con = DBConnect.getDB();
         String sqlDel = "DELETE FROM TORNEO WHERE id_torneo = ?";
-        String sqlDel_liga = "DELETE FROM T_LIGA WHERE pk_torneo = ?";
-        String sqlDel_rel = "DELETE FROM T_RELAMPAGO WHERE pk_torneo = ?";
-        PreparedStatement psDel = con.prepareStatement(sqlDel);
+        String sqlTorneo = "";
         if (t instanceof TLiga) {
-            PreparedStatement psDel_liga = con.prepareStatement(sqlDel_liga);
-            psDel_liga.setString(1,t.getId());
-            psDel_liga.executeUpdate();
+            sqlTorneo = "DELETE FROM T_LIGA WHERE pk_torneo = ?";
         } else if (t instanceof TRelampago) {
-            PreparedStatement psDel_rel = con.prepareStatement(sqlDel_rel);
-            psDel_rel.setString(1,t.getId());
-            psDel_rel.executeUpdate();
+            sqlTorneo = "DELETE FROM T_RELAMPAGO WHERE pk_torneo = ?";
         }
-        psDel.executeUpdate();
+
+        try (Connection con = DBConnect.getDB();
+             PreparedStatement psDel = con.prepareStatement(sqlDel);
+             PreparedStatement psTorneo = con.prepareStatement(sqlTorneo);) {
+            if (t instanceof TLiga) {
+                psTorneo.setString(1,t.getId());
+                psTorneo.executeUpdate();
+            } else if (t instanceof TRelampago) {
+                psTorneo.setString(1,t.getId());
+                psTorneo.executeUpdate();
+            }
+            psDel.executeUpdate();
+        }
     }
 }
