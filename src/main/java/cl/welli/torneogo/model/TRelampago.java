@@ -33,4 +33,14 @@ public class TRelampago extends Torneo {
                 ", horasCancha=" + horasCanchas +
                 '}';
     }
+
+    @Override
+    public double calcularCosto() {
+        return 0;
+    }
+
+    @Override
+    public String getTipo() {
+        return "";
+    }
 }
