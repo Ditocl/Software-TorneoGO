@@ -1,142 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="640.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
-   <stylesheets>
-      <URL value="@../../../../../../../../../Downloads/futbol.css" />
-   </stylesheets>
+<HBox alignment="CENTER" prefHeight="400.0" prefWidth="860.0" spacing="20.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
    <children>
 
-      <!-- CAPA 1: desvanecido radial hacia negro en los bordes -->
-      <Pane styleClass="vineta" />
-
-      <!-- CAPA 2: contenido -->
-      <BorderPane>
-
-         <!-- ===================== BARRA SUPERIOR (MARCADOR) ===================== -->
-         <top>
-            <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="marcador">
+      <!-- ===================== LOGIN ORGANIZADOR ===================== -->
+      <TitledPane collapsible="false" prefWidth="400.0" text="Iniciar sesión (Organizador)">
+         <content>
+            <VBox spacing="10.0">
                <children>
-                  <Label styleClass="marcador-logo" text="TORNEO" />
-                  <Label styleClass="marcador-logo-acento" text="GO" />
-                  <Region HBox.hgrow="ALWAYS" />
-                  <Label styleClass="marcador-seccion" text="Bienvenido" />
-               </children>
-            </HBox>
-         </top>
+                  <GridPane hgap="10.0" vgap="8.0">
+                     <columnConstraints>
+                        <ColumnConstraints minWidth="110.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="32.0" />
+                        <RowConstraints minHeight="32.0" />
+                     </rowConstraints>
+                     <children>
+                        <Label text="Correo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCorreo" promptText="organizador@correo.com" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-         <center>
-            <HBox alignment="CENTER">
+                        <Label text="Contraseña:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <PasswordField fx:id="txtPassword" promptText="Contraseña" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                  </GridPane>
+
+                  <Label fx:id="lblMensajeLogin" textFill="RED" wrapText="true" />
+                  <Button fx:id="btnIngresar" defaultButton="true" maxWidth="Infinity" mnemonicParsing="false" text="Ingresar" />
+               </children>
+            </VBox>
+         </content>
+      </TitledPane>
+
+      <!-- ===================== INSCRIBIR EQUIPO ===================== -->
+      <TitledPane collapsible="false" prefWidth="400.0" text="Inscribir equipo">
+         <content>
+            <VBox spacing="10.0">
                <children>
-
-                  <!-- ===================== MITAD IZQUIERDA: LOGIN ORGANIZADOR ===================== -->
-                  <StackPane HBox.hgrow="ALWAYS">
+                  <GridPane hgap="10.0" vgap="8.0">
+                     <columnConstraints>
+                        <ColumnConstraints minWidth="110.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="32.0" />
+                        <RowConstraints minHeight="32.0" />
+                        <RowConstraints minHeight="32.0" />
+                     </rowConstraints>
                      <children>
-                        <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="320.0" spacing="16.0" styleClass="glass-card">
-                           <children>
-                              <VBox spacing="4.0">
-                                 <children>
-                                    <Label styleClass="glass-titulo" text="Soy organizador" />
-                                    <Label styleClass="glass-subtitulo" text="Inicia sesión para gestionar tus torneos" wrapText="true" />
-                                 </children>
-                              </VBox>
+                        <Label text="Torneo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cbTorneo" maxWidth="Infinity" promptText="Seleccione un torneo..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                              <VBox spacing="4.0">
-                                 <children>
-                                    <Label styleClass="glass-etiqueta" text="CORREO" />
-                                    <TextField fx:id="txtCorreo" promptText="organizador@correo.com" styleClass="glass-campo" />
-                                 </children>
-                              </VBox>
+                        <Label text="Nombre equipo:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtNombreEquipo" promptText="Máx. 50 caracteres" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                              <VBox spacing="4.0">
-                                 <children>
-                                    <Label styleClass="glass-etiqueta" text="CONTRASEÑA" />
-                                    <PasswordField fx:id="txtPassword" promptText="Tu contraseña" styleClass="glass-campo" />
-                                 </children>
-                              </VBox>
-
-                              <HBox alignment="CENTER_LEFT">
-                                 <children>
-                                    <CheckBox fx:id="chkRecordar" mnemonicParsing="false" styleClass="glass-check" text="Recordarme" />
-                                    <Region HBox.hgrow="ALWAYS" />
-                                    <Hyperlink fx:id="lnkOlvide" styleClass="glass-link" text="¿Olvidaste tu contraseña?" />
-                                 </children>
-                              </HBox>
-
-                              <Label fx:id="lblMensajeLogin" styleClass="glass-mensaje" wrapText="true" />
-
-                              <Button fx:id="btnIngresar" defaultButton="true" maxWidth="Infinity" mnemonicParsing="false" styleClass="glass-boton" text="INGRESAR" />
-                           </children>
-                        </VBox>
+                        <Label text="Cant. jugadores:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtCantJugadores" promptText="Ej: 11" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                      </children>
-                  </StackPane>
+                  </GridPane>
 
-                  <!-- Linea central, como la linea de medio campo -->
-                  <Region styleClass="linea-medio-campo" />
-
-                  <!-- ===================== MITAD DERECHA: INSCRIBIR EQUIPO (SIN LOGIN) ===================== -->
-                  <StackPane HBox.hgrow="ALWAYS">
-                     <children>
-                        <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="320.0" spacing="16.0" styleClass="glass-card">
-                           <children>
-                              <VBox spacing="4.0">
-                                 <children>
-                                    <Label styleClass="glass-titulo" text="Inscribe tu equipo" />
-                                    <Label styleClass="glass-subtitulo" text="No necesitas cuenta: elige el torneo y listo" wrapText="true" />
-                                 </children>
-                              </VBox>
-
-                              <VBox spacing="4.0">
-                                 <children>
-                                    <Label styleClass="glass-etiqueta" text="TORNEO" />
-                                    <ComboBox fx:id="cbTorneo" maxWidth="Infinity" promptText="Elegir torneo" styleClass="glass-campo" />
-                                 </children>
-                              </VBox>
-
-                              <VBox spacing="4.0">
-                                 <children>
-                                    <Label styleClass="glass-etiqueta" text="NOMBRE DEL EQUIPO" />
-                                    <TextField fx:id="txtNombreEquipo" promptText="Máx. 50 caracteres" styleClass="glass-campo" />
-                                 </children>
-                              </VBox>
-
-                              <VBox spacing="4.0">
-                                 <children>
-                                    <Label styleClass="glass-etiqueta" text="CANTIDAD DE JUGADORES" />
-                                    <TextField fx:id="txtCantJugadores" promptText="Ej: 11" styleClass="glass-campo" />
-                                 </children>
-                              </VBox>
-
-                              <Label fx:id="lblMensajeInscripcion" styleClass="glass-mensaje" wrapText="true" />
-
-                              <Button fx:id="btnInscribir" maxWidth="Infinity" mnemonicParsing="false" styleClass="glass-boton-verde" text="INSCRIBIR EQUIPO" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </StackPane>
-
+                  <Label fx:id="lblMensajeInscripcion" textFill="RED" wrapText="true" />
+                  <Button fx:id="btnInscribir" maxWidth="Infinity" mnemonicParsing="false" text="Inscribir Equipo" />
                </children>
-               <padding>
-                  <Insets bottom="30.0" top="30.0" />
-               </padding>
-            </HBox>
-         </center>
-      </BorderPane>
+            </VBox>
+         </content>
+      </TitledPane>
 
    </children>
-</StackPane>
+</HBox>
