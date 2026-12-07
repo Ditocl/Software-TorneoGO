@@ -1,10 +1,8 @@
 package cl.welli.torneogo.repository;
 
-import cl.welli.torneogo.dao.OrganizadorDAO;
 import cl.welli.torneogo.dao.OrganizadorDAOMySQL;
 import cl.welli.torneogo.model.Organizador;
 
-import java.sql.SQLException;
 
 public class OrganizadorRepository {
     private final OrganizadorDAOMySQL OrgDAO = new OrganizadorDAOMySQL();
