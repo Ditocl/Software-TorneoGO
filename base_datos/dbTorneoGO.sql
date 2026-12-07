@@ -4,7 +4,6 @@ USE TORNEOGO;
 
 CREATE TABLE TORNEO (
     id_torneo VARCHAR(8) PRIMARY KEY,
-    tipo ENUM("LIGA", "RELAMPAGO") NOT NULL,
     nombre_torneo VARCHAR(60) NOT NULL,
     fecha_inicio DATE NOT NULL,
     fk_org VARCHAR(8) NOT NULL,
@@ -63,10 +62,10 @@ INSERT INTO ESTADO_TOR VALUES (1, "Planificado"),
 INSERT INTO ORGANIZADOR VALUES ("ORG-0001", "Torneos Duoc UC SEDE VIÑA", "vina@duocuc.cl", "torneos"),
                                ("ORG-0002", "Torneos Duoc UC SEDE VALPARAISO", "valparaiso@duocuc.cl", "torneos");
 
-INSERT INTO TORNEO VALUES ("TOR-0001", "LIGA", "Liga Primavera", "2026-12-21", "ORG-0001", 2, 2),
-                          ("TOR-0002", "RELAMPAGO", "Copa Relámpago Navidad", "2026-12-16", "ORG-0001", 1, 3),
-                          ("TOR-0003", "LIGA", "Liga Juvenil Los Robles", "2027-01-10", "ORG-0002", 1, 1),
-                          ("TOR-0004", "RELAMPAGO", "Relámpago de Verano", "2027-01-25", "ORG-0002", 3, 2);
+INSERT INTO TORNEO VALUES ("TOR-0001", "Liga Primavera", "2026-12-21", "ORG-0001", 2, 2),
+                          ("TOR-0002",  "Copa Relámpago Navidad", "2026-12-16", "ORG-0001", 1, 3),
+                          ("TOR-0003",  "Liga Juvenil Los Robles", "2027-01-10", "ORG-0002", 1, 1),
+                          ("TOR-0004",  "Relámpago de Verano", "2027-01-25", "ORG-0002", 3, 2);
 
 INSERT INTO T_LIGA VALUES ("TOR-0001", 10, 3),
                           ("TOR-0003", 8, 2);
