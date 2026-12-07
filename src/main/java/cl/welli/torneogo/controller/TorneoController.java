@@ -8,12 +8,10 @@ import cl.welli.torneogo.repository.TorneoRepository;
 import cl.welli.torneogo.util.Categoria;
 import cl.welli.torneogo.util.Estado;
 import cl.welli.torneogo.util.Vista;
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.collections.ObservableSet;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -22,8 +20,8 @@ import javafx.scene.control.*;
 import java.net.URL;
 import java.sql.Date;
 import java.sql.SQLException;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
+import java.time.LocalDate;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -104,6 +102,10 @@ public class TorneoController implements Initializable {
     private Button btnGuardar;
     @FXML
     private TabPane tabTorneos;
+    @FXML
+    private Button btnLimpiar;
+
+    private Torneo torneoSeleccionado;
 
 
     @Override
@@ -116,6 +118,15 @@ public class TorneoController implements Initializable {
         cbEstado.getItems().addAll(Estado.values());
         cbCategoria.getItems().addAll(Categoria.values());
 
+        dpFechaInicio.setDayCellFactory(dp -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate item, boolean empty) {
+                super.updateItem(item, empty);
+                setDisable(item.isBefore(LocalDate.now()));
+            }
+        });
+
+        cbTipo.valueProperty().addListener(e -> mostrarOpcionesTipo(cbTipo.getValue()));
     }
 
     private void labelSesion() {
@@ -200,28 +211,25 @@ public class TorneoController implements Initializable {
         txtCantCanchas.clear();
         txtHorasCancha.clear();
         lblMensaje.setText("");
+        mostrarOpcionesTipo(null);
+    }
+
+    private void mostrarOpcionesTipo(String tipo) {
+        boolean esLiga = "LIGA".equals(tipo);
+        boolean esRelampago = "RELAMPAGO".equals(tipo);
+        paneLiga.setDisable(esRelampago);
+        paneRelampago.setDisable(esLiga);
     }
 
     public void onEditar(ActionEvent actionEvent) {
-        Torneo sel = getSeleccionado();
-        if (sel == null) {
-            lblMensaje.setText("Selecciona un torneo");
-            return;
-        }
-        try {
-            Torneo t = crearTorneo(sel.getId());
-            if (!t.getTipo().equals(sel.getTipo())) {
-                lblMensaje.setText("No se puede cambiar el tipo de torneo");
-                return;
-            }
-            torRepo.actualizar(t);
-            refrescarTablas();
-            lblMensaje.setText("Torneo actualizado");
-        } catch (SQLException e) {
-            lblMensaje.setText("Error en la base de datos");
-        } catch (Exception e) {
-            lblMensaje.setText("Datos inválidos, revisa los campos");
-        }
+        onLimpiar(actionEvent);
+        Torneo t = getSeleccionado();
+        llenarFormulario(t);
+        torneoSeleccionado = t;
+        cbTipo.setDisable(true);
+        btnGuardar.setText("Editar Torneo");
+        btnLimpiar.setText("Cancelar");
+        mostrarOpcionesTipo(t.getTipo());
     }
 
     public void onBorrar(ActionEvent actionEvent) {
@@ -245,6 +253,22 @@ public class TorneoController implements Initializable {
             return tblLiga.getSelectionModel().getSelectedItem();
         }
         return tblRelampago.getSelectionModel().getSelectedItem();
+    }
+
+    private void llenarFormulario(Torneo t) {
+        cbTipo.setValue(t.getTipo());
+        txtNombre.setText(t.getNombre());
+        System.out.println(t.getFechaInicio());
+        dpFechaInicio.setValue(t.getFechaInicio().toLocalDate());
+        cbEstado.setValue(Estado.values()[t.getEstado()-1]);
+        cbCategoria.setValue(Categoria.values()[t.getCategoria()-1]);
+        if (t instanceof TLiga liga) {
+            txtJornadas.setText(""+liga.getJornadas());
+            txtArbitros.setText(""+liga.getArbitros());
+        } else if (t instanceof TRelampago rel) {
+            txtCantCanchas.setText(""+rel.getCanchas());
+            txtHorasCancha.setText(""+rel.getHoras());
+        }
     }
 
     private Torneo crearTorneo(String id) throws Exception {
