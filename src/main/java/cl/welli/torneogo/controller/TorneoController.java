@@ -196,8 +196,6 @@ public class TorneoController implements Initializable {
                 torRepo.actualizar(crearTorneo(torneoSeleccionado.getId()));
                 mensaje = "Torneo actualizado";
             }
-            Torneo t = crearTorneo(torRepo.siguienteId());
-            torRepo.agregar(t);
             refrescarTablas();
             onLimpiar(actionEvent);
             lblMensaje.setText(mensaje);
