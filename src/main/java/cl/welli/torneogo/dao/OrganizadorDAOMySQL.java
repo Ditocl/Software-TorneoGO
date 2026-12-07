@@ -8,22 +8,20 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class OrganizadorDAOMySQL implements OrganizadorDAO{
-    @Override
-    public Organizador login(String correo, String clave) throws SQLException {
-        String sqlClave = "SELECT clave_org FROM ORGANIZADOR WHERE correo_org = ?";
+public class OrganizadorDAOMySQL{
+
+    public Organizador getOrganizador(String correo, String clave) throws SQLException {
+        String sqlClave = "SELECT * FROM ORGANIZADOR WHERE correo_org = ?";
         try (Connection con = DBConnect.getDB();
              PreparedStatement ps = con.prepareStatement(sqlClave)) {
             ps.setString(1, correo);
             ResultSet rs = ps.executeQuery();
             rs.next();
-            String clave_db = rs.getString("clave_org");
-            if (clave.equals(clave_db)) {
-
-            } else {
-                throw new SQLException("Clave inválida");
-            }
+            String id_org = rs.getString("id_org");
+            String nombre_org = rs.getString("nombre_org");
+            String correo_org = rs.getString("correo_org");
+            String clave_org = rs.getString("clave_org");
+            return new Organizador(id_org, nombre_org, correo_org, clave_org);
         }
-        return null;
     }
 }
