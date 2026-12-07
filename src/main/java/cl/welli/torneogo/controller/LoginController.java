@@ -30,9 +30,8 @@ public class LoginController {
             TorneoController.org = org;
             Vista.cambiarVista(txtCorreo,"vista-añadir-torneo.fxml");
         } catch (Exception e) {
-            System.out.printf("Error al cambiar vista" + e);
+            lblMensajeLogin.setText("Credenciales inválidas");
         }
-        lblMensajeLogin.setText("Credenciales inválidas");
 
     }
 }
