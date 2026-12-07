@@ -236,6 +236,10 @@ public class TorneoController implements Initializable {
     public void onEditar(ActionEvent actionEvent) {
         onLimpiar(actionEvent);
         Torneo t = getSeleccionado();
+        if (t == null) {
+            lblMensaje.setText("Selecciona un torneo");
+            return;
+        }
         llenarFormulario(t);
         torneoSeleccionado = t;
         cbTipo.setDisable(true);
