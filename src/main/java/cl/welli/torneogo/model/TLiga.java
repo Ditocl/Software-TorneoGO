@@ -33,4 +33,14 @@ public class TLiga extends Torneo{
                 ", arbitros=" + arbitros +
                 '}';
     }
+
+    @Override
+    public double calcularCosto() {
+        return 0;
+    }
+
+    @Override
+    public String getTipo() {
+        return "";
+    }
 }

@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DBConnect {
 
     public static Connection getDB() throws SQLException {
-        String url = "jdbc:mysql://localhost:3306/test"; /*db para testear conexión*/
+        String url = "jdbc:mysql://localhost:3306/torneogo"; /*db para testear conexión*/
         String user = "root";
         String pass = "";
         return DriverManager.getConnection(url, user, pass);

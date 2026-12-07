@@ -12,11 +12,11 @@ public class TRelampago extends Torneo {
         this.horasCanchas = horasCanchas;
     }
 
-    public int getCantCanchas() {
+    public int getCanchas() {
         return cantCanchas;
     }
 
-    public int getHorasCanchas() {
+    public int getHoras() {
         return horasCanchas;
     }
 

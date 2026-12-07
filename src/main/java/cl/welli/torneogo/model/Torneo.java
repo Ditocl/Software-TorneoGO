@@ -25,50 +25,24 @@ public abstract class Torneo {
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
     public String getNombre() {
         return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
     }
 
     public Date getFechaInicio() {
         return fechaInicio;
     }
 
-    public void setFechaInicio(Date fechaInicio) {
-        if (fechaInicio.before(Time.valueOf(LocalTime.now()))) {
-            throw new IllegalArgumentException("La fecha debe ser posterior a hoy");
-        }
-    }
-
     public String getOrganizador() {
         return organizador;
-    }
-
-    public void setOrganizador(String organizador) {
-        this.organizador = organizador;
     }
 
     public int getEstado() {
         return estado;
     }
 
-    public void setEstado(int estado) {
-        this.estado = estado;
-    }
-
     public int getCategoria() {
         return categoria;
-    }
-
-    public void setCategoria(int categoria) {
-        this.categoria = categoria;
     }
 
     public abstract double calcularCosto();
@@ -77,4 +51,5 @@ public abstract class Torneo {
     public boolean perteneceA(Organizador o) {
         return this.organizador.equals(o.id_org);
     }
+
 }
