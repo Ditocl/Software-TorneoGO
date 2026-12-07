@@ -116,9 +116,9 @@ public class TorneoDAOMySQL implements TorneoDAO {
              PreparedStatement psTipo = con.prepareStatement(sqlTipo)) {
             psTorneo.setString(1, t.getNombre());
             psTorneo.setDate(2, t.getFechaInicio());
-            psTorneo.setString(3, t.getOrganizador());
-            psTorneo.setInt(4, t.getEstado());
-            psTorneo.setInt(5, t.getCategoria());
+            psTorneo.setInt(3, t.getEstado());
+            psTorneo.setInt(4, t.getCategoria());
+            psTorneo.setString(5, t.getId());
             psTorneo.executeUpdate();
             //si es liga -> a la tabla liga
             if (t instanceof TLiga liga) {

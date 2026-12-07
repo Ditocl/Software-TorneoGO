@@ -20,6 +20,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 
 import java.net.URL;
+import java.sql.Date;
+import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -174,15 +176,103 @@ public class TorneoController implements Initializable {
 
 
     public void onGuardar(ActionEvent actionEvent) {
+        try {
+            Torneo t = crearTorneo(torRepo.siguienteId());
+            torRepo.agregar(t);
+            refrescarTablas();
+            onLimpiar(actionEvent);
+            lblMensaje.setText("Torneo agregado");
+        } catch (SQLException e) {
+            lblMensaje.setText("Error en la base de datos");
+        } catch (Exception e) {
+            lblMensaje.setText("Datos inválidos, revisa los campos");
+        }
     }
 
     public void onLimpiar(ActionEvent actionEvent) {
+        cbTipo.setValue(null);
+        txtNombre.clear();
+        dpFechaInicio.setValue(null);
+        cbEstado.setValue(null);
+        cbCategoria.setValue(null);
+        txtJornadas.clear();
+        txtArbitros.clear();
+        txtCantCanchas.clear();
+        txtHorasCancha.clear();
+        lblMensaje.setText("");
     }
 
     public void onEditar(ActionEvent actionEvent) {
+        Torneo sel = getSeleccionado();
+        if (sel == null) {
+            lblMensaje.setText("Selecciona un torneo");
+            return;
+        }
+        try {
+            Torneo t = crearTorneo(sel.getId());
+            if (!t.getTipo().equals(sel.getTipo())) {
+                lblMensaje.setText("No se puede cambiar el tipo de torneo");
+                return;
+            }
+            torRepo.actualizar(t);
+            refrescarTablas();
+            lblMensaje.setText("Torneo actualizado");
+        } catch (SQLException e) {
+            lblMensaje.setText("Error en la base de datos");
+        } catch (Exception e) {
+            lblMensaje.setText("Datos inválidos, revisa los campos");
+        }
     }
 
     public void onBorrar(ActionEvent actionEvent) {
+        Torneo sel = getSeleccionado();
+        if (sel == null) {
+            lblMensaje.setText("Selecciona un torneo");
+            return;
+        }
+        try {
+            torRepo.borrar(sel);
+            refrescarTablas();
+            onLimpiar(actionEvent);
+            lblMensaje.setText("Torneo borrado");
+        } catch (SQLException e) {
+            lblMensaje.setText("Error en la base de datos");
+        }
+    }
+
+    private Torneo getSeleccionado() {
+        if (tabTorneos.getSelectionModel().getSelectedIndex() == 0) {
+            return tblLiga.getSelectionModel().getSelectedItem();
+        }
+        return tblRelampago.getSelectionModel().getSelectedItem();
+    }
+
+    private Torneo crearTorneo(String id) throws Exception {
+        String tipo = cbTipo.getValue();
+        String nombre = txtNombre.getText();
+        Date fecha = Date.valueOf(dpFechaInicio.getValue());
+        int estado = cbEstado.getValue().ordinal() + 1;
+        int categoria = cbCategoria.getValue().ordinal() + 1;
+
+        if (nombre.isEmpty() || nombre.length() > 20) {
+            throw new Exception();
+        }
+
+        if (tipo.equals("LIGA")) {
+            int jornadas = Integer.parseInt(txtJornadas.getText());
+            int arbitros = Integer.parseInt(txtArbitros.getText());
+            if (jornadas < 1 || jornadas > 38 || arbitros < 1 || arbitros > 5) {
+                throw new Exception();
+            }
+            return new TLiga(id, nombre, fecha, org.getId_org(), estado, categoria, jornadas, arbitros);
+        }
+
+        int canchas = Integer.parseInt(txtCantCanchas.getText());
+        int horas = Integer.parseInt(txtHorasCancha.getText());
+        if (canchas < 1 || canchas > 10 || horas < 1 || horas > 12) {
+            throw new Exception();
+        }
+        return new TRelampago(id, nombre, fecha, org.getId_org(), estado, categoria, canchas, horas);
     }
 
 
