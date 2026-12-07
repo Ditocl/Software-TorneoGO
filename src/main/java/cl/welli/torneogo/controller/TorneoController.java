@@ -6,6 +6,7 @@ import cl.welli.torneogo.model.TRelampago;
 import cl.welli.torneogo.model.Torneo;
 import cl.welli.torneogo.repository.TorneoRepository;
 import cl.welli.torneogo.util.Categoria;
+import cl.welli.torneogo.util.DatoInvalidoException;
 import cl.welli.torneogo.util.Estado;
 import cl.welli.torneogo.util.Vista;
 import javafx.beans.property.SimpleObjectProperty;
@@ -201,8 +202,8 @@ public class TorneoController implements Initializable {
             lblMensaje.setText(mensaje);
         } catch (SQLException e) {
             lblMensaje.setText("Error en la base de datos");
-        } catch (Exception e) {
-            lblMensaje.setText("Datos inválidos, revisa los campos");
+        } catch (DatoInvalidoException e) {
+            lblMensaje.setText(e.getMessage());
         }
     }
 
@@ -285,32 +286,44 @@ public class TorneoController implements Initializable {
         }
     }
 
-    private Torneo crearTorneo(String id) throws Exception {
-        String tipo = cbTipo.getValue();
-        String nombre = txtNombre.getText();
+    private Torneo crearTorneo(String id) throws DatoInvalidoException {
+        if (cbTipo.getValue() == null) throw new DatoInvalidoException("Elige un tipo de torneo");
+        String nombre = txtNombre.getText().trim();
+        if (nombre.isEmpty()) throw new DatoInvalidoException("Escribe un nombre");
+        if (nombre.length() > 20) throw new DatoInvalidoException("El nombre tiene más de 20 caracteres");
+        if (dpFechaInicio.getValue() == null) throw new DatoInvalidoException("Elige una fecha de inicio");
+        if (cbEstado.getValue() == null) throw new DatoInvalidoException("Elige un estado");
+        if (cbCategoria.getValue() == null) throw new DatoInvalidoException("Elige una categoría");
+
         Date fecha = Date.valueOf(dpFechaInicio.getValue());
         int estado = cbEstado.getValue().ordinal() + 1;
         int categoria = cbCategoria.getValue().ordinal() + 1;
 
-        if (nombre.isEmpty() || nombre.length() > 20) {
-            throw new Exception();
-        }
-
-        if (tipo.equals("LIGA")) {
-            int jornadas = Integer.parseInt(txtJornadas.getText());
-            int arbitros = Integer.parseInt(txtArbitros.getText());
-            if (jornadas < 1 || jornadas > 38 || arbitros < 1 || arbitros > 5) {
-                throw new Exception();
-            }
+        if (cbTipo.getValue().equals("LIGA")) {
+            int jornadas = leerNumero(txtJornadas.getText(), "Las jornadas", 1, 38);
+            int arbitros = leerNumero(txtArbitros.getText(), "Los árbitros", 1, 5);
             return new TLiga(id, nombre, fecha, org.getId_org(), estado, categoria, jornadas, arbitros);
         }
 
-        int canchas = Integer.parseInt(txtCantCanchas.getText());
-        int horas = Integer.parseInt(txtHorasCancha.getText());
-        if (canchas < 1 || canchas > 10 || horas < 1 || horas > 12) {
-            throw new Exception();
-        }
+        int canchas = leerNumero(txtCantCanchas.getText(), "Las canchas", 1, 10);
+        int horas = leerNumero(txtHorasCancha.getText(), "Las horas", 1, 12);
         return new TRelampago(id, nombre, fecha, org.getId_org(), estado, categoria, canchas, horas);
+    }
+
+    private int leerNumero(String texto, String campo) throws DatoInvalidoException {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (NumberFormatException e) {
+            throw new DatoInvalidoException(campo + " deben ser un número");
+        }
+    }
+
+    private int leerNumero(String texto, String campo, int min, int max) throws DatoInvalidoException {
+        int numero = leerNumero(texto, campo);
+        if (numero < min || numero > max) {
+            throw new DatoInvalidoException(campo + " deben estar entre " + min + " y " + max);
+        }
+        return numero;
     }
 
 
