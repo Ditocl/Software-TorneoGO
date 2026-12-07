@@ -16,7 +16,7 @@ public class OrganizadorDAOMySQL implements OrganizadorDAO {
              PreparedStatement ps = con.prepareStatement(sqlClave)) {
             ps.setString(1, correo);
             ResultSet rs = ps.executeQuery();
-            rs.next();
+            if (!rs.next()) {return null;}
             String id_org = rs.getString("id_org");
             String nombre_org = rs.getString("nombre_org");
             String correo_org = rs.getString("correo_org");
