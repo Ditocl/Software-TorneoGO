@@ -14,4 +14,9 @@ public enum Categoria {
     public static String getDescripcion(int index) {
         return values()[index-1].descripcion;
     }
+
+    @Override
+    public String toString() {
+        return descripcion;
+    }
 }
