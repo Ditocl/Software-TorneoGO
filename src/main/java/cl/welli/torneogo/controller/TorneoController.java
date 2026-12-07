@@ -188,11 +188,19 @@ public class TorneoController implements Initializable {
 
     public void onGuardar(ActionEvent actionEvent) {
         try {
+            String mensaje;
+            if (torneoSeleccionado == null) {
+                torRepo.agregar(crearTorneo(torRepo.siguienteId()));
+                mensaje = "Torneo agregado.";
+            } else {
+                torRepo.actualizar(crearTorneo(torneoSeleccionado.getId()));
+                mensaje = "Torneo actualizado";
+            }
             Torneo t = crearTorneo(torRepo.siguienteId());
             torRepo.agregar(t);
             refrescarTablas();
             onLimpiar(actionEvent);
-            lblMensaje.setText("Torneo agregado");
+            lblMensaje.setText(mensaje);
         } catch (SQLException e) {
             lblMensaje.setText("Error en la base de datos");
         } catch (Exception e) {
@@ -202,6 +210,7 @@ public class TorneoController implements Initializable {
 
     public void onLimpiar(ActionEvent actionEvent) {
         cbTipo.setValue(null);
+        cbTipo.setDisable(false);
         txtNombre.clear();
         dpFechaInicio.setValue(null);
         cbEstado.setValue(null);
@@ -212,6 +221,9 @@ public class TorneoController implements Initializable {
         txtHorasCancha.clear();
         lblMensaje.setText("");
         mostrarOpcionesTipo(null);
+        torneoSeleccionado = null;
+        btnGuardar.setText("Agregar Torneo");
+        btnLimpiar.setText("Limpiar");
     }
 
     private void mostrarOpcionesTipo(String tipo) {
