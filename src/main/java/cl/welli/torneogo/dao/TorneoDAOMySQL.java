@@ -124,11 +124,13 @@ public class TorneoDAOMySQL implements TorneoDAO {
             if (t instanceof TLiga liga) {
                 psTipo.setInt(1, liga.getJornadas());
                 psTipo.setInt(2, liga.getArbitros());
+                psTipo.setString(3, liga.getId());
                 psTipo.executeUpdate();
                 //si es relampago -> a la tabla relampago
             } else if (t instanceof TRelampago rel) {
                 psTipo.setInt(1, rel.getCanchas());
                 psTipo.setInt(2, rel.getHoras());
+                psTipo.setString(3, rel.getId());
                 psTipo.executeUpdate();
             }
         }
