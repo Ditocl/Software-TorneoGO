@@ -5,6 +5,7 @@ import java.sql.Date;
 public class TLiga extends Torneo{
     private int jornadas;
     private int arbitros;
+    private static final double COSTO_ARBITRO_JORNADA = 25000;
 
     public TLiga(String id, String nombre, Date fechaInicio, String organizador, int estado, int categoria, int jornadas, int arbitros) {
         super(id, nombre, fechaInicio, organizador, estado, categoria);
@@ -36,11 +37,11 @@ public class TLiga extends Torneo{
 
     @Override
     public double calcularCosto() {
-        return 0;
+        return jornadas * arbitros * COSTO_ARBITRO_JORNADA;
     }
 
     @Override
     public String getTipo() {
-        return "";
+        return "LIGA";
     }
 }

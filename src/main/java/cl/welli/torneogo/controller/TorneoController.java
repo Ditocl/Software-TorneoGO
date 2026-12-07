@@ -17,10 +17,12 @@ import javafx.collections.ObservableSet;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 
 import java.net.URL;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class TorneoController implements Initializable {
@@ -48,7 +50,7 @@ public class TorneoController implements Initializable {
     @FXML
     private TableColumn<TLiga, Integer> colLigaArbitros;
     @FXML
-    private TableColumn<TLiga, Double> colLigaCosto;
+    private TableColumn<TLiga, String> colLigaCosto;
 
     @FXML
     private TableView<Torneo> tblRelampago;
@@ -67,15 +69,55 @@ public class TorneoController implements Initializable {
     @FXML
     private TableColumn<TRelampago, Integer> colRelHoras;
     @FXML
-    private TableColumn<TRelampago, Double> colRelCosto;
+    private TableColumn<TRelampago, String> colRelCosto;
 
+    @FXML
+    private Label lblSesion;
 
+    @FXML
+    private ComboBox<String> cbTipo;
+    @FXML
+    private TextField txtNombre;
+    @FXML
+    private DatePicker dpFechaInicio;
+    @FXML
+    private ComboBox<Estado> cbEstado;
+    @FXML
+    private ComboBox<Categoria> cbCategoria;
+    @FXML
+    private TextField txtJornadas;
+    @FXML
+    private TextField txtArbitros;
+    @FXML
+    private TextField txtCantCanchas;
+    @FXML
+    private TextField txtHorasCancha;
+    @FXML
+    private TitledPane paneLiga;
+    @FXML
+    private TitledPane paneRelampago;
+    @FXML
+    private Label lblMensaje;
+    @FXML
+    private Button btnGuardar;
+    @FXML
+    private TabPane tabTorneos;
 
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         cargarLigas();
         cargarRelampagos();
+        labelSesion();
+
+        cbTipo.getItems().addAll("Liga", "Relámpago");
+        cbEstado.getItems().addAll(Estado.values());
+        cbCategoria.getItems().addAll(Categoria.values());
+
+    }
+
+    private void labelSesion() {
+        lblSesion.setText("Sesión: "+org.getNombre_org() + " <"+org.getCorreo_org()+">");
     }
 
     private void cargarLigas() {
@@ -95,7 +137,7 @@ public class TorneoController implements Initializable {
         colLigaArbitros.setCellValueFactory(c ->
                 new SimpleObjectProperty<>(c.getValue().getArbitros()));
         colLigaCosto.setCellValueFactory(c ->
-                new SimpleObjectProperty<>(c.getValue().calcularCosto()));
+                new SimpleObjectProperty<>(toDinero(c.getValue().calcularCosto())));
     }
 
     private void cargarRelampagos() {
@@ -115,8 +157,21 @@ public class TorneoController implements Initializable {
         colRelHoras.setCellValueFactory(c ->
                 new SimpleObjectProperty<>(c.getValue().getHoras()));
         colRelCosto.setCellValueFactory(c ->
-                new SimpleObjectProperty<>(c.getValue().calcularCosto()));
+                new SimpleObjectProperty<>(toDinero(c.getValue().calcularCosto())));
     }
+
+    private String toDinero(double monto) {
+        NumberFormat formato = NumberFormat.getCurrencyInstance(
+                new Locale("es", "CL")
+        );
+        return formato.format(monto);
+    }
+
+    private void refrescarTablas() {
+        torneosLiga.setAll(torRepo.getTorneos(org).get(0));
+        torneosRelampago.setAll(torRepo.getTorneos(org).get(1));
+    }
+
 
     public void onGuardar(ActionEvent actionEvent) {
     }
@@ -129,6 +184,7 @@ public class TorneoController implements Initializable {
 
     public void onBorrar(ActionEvent actionEvent) {
     }
+
 
     public void onCerrarSesion(ActionEvent actionEvent) {
         try {

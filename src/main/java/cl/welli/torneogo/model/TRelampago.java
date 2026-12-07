@@ -5,6 +5,7 @@ import java.sql.Date;
 public class TRelampago extends Torneo {
     private int cantCanchas;
     private int horasCanchas;
+    private static final double COSTO_HORA_CANCHA = 30000;
 
     public TRelampago(String id, String nombre, Date fechaInicio, String organizador, int estado, int categoria,int cantCanchas,int horasCanchas) {
         super(id, nombre, fechaInicio, organizador, estado, categoria);
@@ -36,11 +37,11 @@ public class TRelampago extends Torneo {
 
     @Override
     public double calcularCosto() {
-        return 0;
+        return cantCanchas * horasCanchas * COSTO_HORA_CANCHA;
     }
 
     @Override
     public String getTipo() {
-        return "";
+        return "RELAMPAGO";
     }
 }

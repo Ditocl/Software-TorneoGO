@@ -32,7 +32,7 @@ public class LoginController {
         } catch (Exception e) {
             System.out.printf("Error al cambiar vista" + e);
         }
-
+        lblMensajeLogin.setText("Credenciales inválidas");
 
     }
 }

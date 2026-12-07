@@ -6,9 +6,9 @@ import java.sql.SQLException;
 import java.util.List;
 
 public interface TorneoDAO {
-    List<Torneo> getTorneos() throws SQLException;
-    boolean addTorneo(Torneo t) throws SQLException;
-    boolean updateTorneo(Torneo t) throws SQLException;
-    boolean removeTorneo(Torneo t) throws SQLException;
-    boolean existeTorneo(String id) throws SQLException;
+    List<List<Torneo>> getTorneosOrg(String org_id) throws SQLException;
+    void addTorneo(Torneo t) throws SQLException;
+    void updateTorneo(Torneo t) throws SQLException;
+    void removeTorneo(Torneo t) throws SQLException;
+    String siguienteId() throws SQLException;
 }

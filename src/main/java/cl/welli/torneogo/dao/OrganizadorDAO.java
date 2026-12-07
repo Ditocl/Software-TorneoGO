@@ -5,5 +5,5 @@ import cl.welli.torneogo.model.Organizador;
 import java.sql.SQLException;
 
 public interface OrganizadorDAO {
-    Organizador login(String correo, String clave) throws SQLException;
+    public Organizador getOrganizador(String correo, String clave) throws SQLException;
 }

@@ -8,7 +8,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class OrganizadorDAOMySQL{
+public class OrganizadorDAOMySQL implements OrganizadorDAO {
 
     public Organizador getOrganizador(String correo, String clave) throws SQLException {
         String sqlClave = "SELECT * FROM ORGANIZADOR WHERE correo_org = ?";

@@ -9,7 +9,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TorneoDAOMySQL {
+public class TorneoDAOMySQL implements TorneoDAO {
     /** @return Devuelve los torneos en una Lista de Listas que contienen los dos tipos de torneo en el siguiente formato [[Ligas...], [Relampago...]]*/
     public List<List<Torneo>> getTorneosOrg(String org_id) throws SQLException {
         String sqlT_liga = "SELECT id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat, jornadas, arbitros FROM TORNEO INNER JOIN T_LIGA ON t_liga.pk_torneo = torneo.id_torneo WHERE fk_org = ?";
@@ -66,7 +66,6 @@ public class TorneoDAOMySQL {
 
     public void addTorneo(Torneo t) throws SQLException {
 
-        //datos comunes a tabla torneo
         String sqlTorneo = "INSERT INTO TORNEO (id_torneo, nombre_torneo, fecha_inicio, fk_org, fk_est, fk_cat) VALUES (?, ?, ?, ?, ?, ?)";
         String sqlTipo = "";
         if (t instanceof TLiga) {
@@ -102,6 +101,39 @@ public class TorneoDAOMySQL {
 
     }
 
+    @Override
+    public void updateTorneo(Torneo t) throws SQLException {
+        String sqlTorneo = "UPDATE TORNEO SET nombre_torneo = ?, fecha_inicio = ?, fk_est = ?, fk_cat = ? WHERE id_torneo = ?";
+        String sqlTipo = "";
+        if (t instanceof TLiga) {
+            sqlTipo = "UPDATE T_LIGA SET jornadas = ?, arbitros = ? WHERE pk_torneo = ?";
+        } else if (t instanceof TRelampago) {
+            sqlTipo = "UPDATE T_RELAMPAGO SET cant_canchas = ?, horas_cancha = ? WHERE pk_torneo = ?";
+        }
+
+        try (Connection con = DBConnect.getDB();
+             PreparedStatement psTorneo = con.prepareStatement(sqlTorneo);
+             PreparedStatement psTipo = con.prepareStatement(sqlTipo)) {
+            psTorneo.setString(1, t.getNombre());
+            psTorneo.setDate(2, t.getFechaInicio());
+            psTorneo.setString(3, t.getOrganizador());
+            psTorneo.setInt(4, t.getEstado());
+            psTorneo.setInt(5, t.getCategoria());
+            psTorneo.executeUpdate();
+            //si es liga -> a la tabla liga
+            if (t instanceof TLiga liga) {
+                psTipo.setInt(1, liga.getJornadas());
+                psTipo.setInt(2, liga.getArbitros());
+                psTipo.executeUpdate();
+                //si es relampago -> a la tabla relampago
+            } else if (t instanceof TRelampago rel) {
+                psTipo.setInt(1, rel.getCanchas());
+                psTipo.setInt(2, rel.getHoras());
+                psTipo.executeUpdate();
+            }
+        }
+    }
+
     public void removeTorneo(Torneo t) throws SQLException {
         String sqlDel = "DELETE FROM TORNEO WHERE id_torneo = ?";
         String sqlTorneo = "";
@@ -118,6 +150,20 @@ public class TorneoDAOMySQL {
             psDel.setString(1,t.getId());
             psTorneo.executeUpdate();
             psDel.executeUpdate();
+        }
+    }
+
+    @Override
+    public String siguienteId() throws SQLException {
+        String sql = "SELECT MAX(id_torneo) FROM TORNEO";
+        try (Connection con = DBConnect.getDB();
+        PreparedStatement ps = con.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery()) {
+            rs.next();
+            String ultimo_id = rs.getString(1);
+            int numeros = Integer.parseInt(ultimo_id.replace("TOR-", ""));
+            return String.format("TOR-%04d",numeros+1);
+
         }
     }
 }
