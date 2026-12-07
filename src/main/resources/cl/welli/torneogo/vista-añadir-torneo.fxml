@@ -20,7 +20,21 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="720.0" prefWidth="1250.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.welli.torneogo.controller.AddTorneoController">
+<BorderPane prefHeight="720.0" prefWidth="1250.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.welli.torneogo.controller.TorneoController">
+
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #263238;">
+         <padding>
+            <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+         </padding>
+         <children>
+            <Label style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="TorneoGO" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblSesion" style="-fx-text-fill: white;" />
+            <Button fx:id="btnCerrarSesion" onAction="#onCerrarSesion" text="Cerrar sesión" />
+         </children>
+      </HBox>
+   </top>
 
    <left>
       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="490.0">
@@ -50,7 +64,6 @@
                                     <RowConstraints minHeight="32.0" />
                                     <RowConstraints minHeight="32.0" />
                                     <RowConstraints minHeight="32.0" />
-                                    <RowConstraints minHeight="32.0" />
                                  </rowConstraints>
                                  <children>
                                     <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
@@ -62,14 +75,11 @@
                                     <Label text="Fecha inicio:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                                     <DatePicker fx:id="dpFechaInicio" maxWidth="Infinity" promptText="Elegir fecha" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                                    <Label text="Organizador:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                    <ComboBox fx:id="cbOrganizador" maxWidth="Infinity" promptText="Seleccione un organizador..." GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                    <ComboBox fx:id="cbEstado" maxWidth="Infinity" promptText="Elegir estado" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-                                    <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                                    <ComboBox fx:id="cbEstado" maxWidth="Infinity" promptText="Elegir estado" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-
-                                    <Label text="Categoría:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-                                    <ComboBox fx:id="cbCategoria" maxWidth="Infinity" promptText="Elegir categoría" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label text="Categoría:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                    <ComboBox fx:id="cbCategoria" maxWidth="Infinity" promptText="Elegir categoría" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                  </children>
                               </GridPane>
                            </children>
@@ -78,7 +88,7 @@
                   </TitledPane>
 
 
-                  <TitledPane collapsible="false" text="Opciones Liga">
+                  <TitledPane fx:id="paneLiga" collapsible="false" text="Opciones Liga">
                      <content>
                         <VBox fx:id="boxLiga">
                            <children>
@@ -96,7 +106,7 @@
                   </TitledPane>
 
 
-                  <TitledPane collapsible="false" text="Opciones Relámpago">
+                  <TitledPane fx:id="paneRelampago" collapsible="false" text="Opciones Relámpago">
                      <content>
                         <VBox fx:id="boxRelampago">
                            <children>
@@ -113,8 +123,8 @@
                      </content>
                   </TitledPane>
 
-                  <Button fx:id="btnGuardar" defaultButton="true" maxWidth="Infinity" text="Agregar Torneo" />
-                  <Button fx:id="btnLimpiar" maxWidth="Infinity" text="Limpiar" />
+                  <Button fx:id="btnGuardar" onAction="#onGuardar" defaultButton="true" maxWidth="Infinity" text="Agregar Torneo" />
+                  <Button fx:id="btnLimpiar" onAction="#onLimpiar" maxWidth="Infinity" text="Limpiar" />
                </children>
             </VBox>
          </content>
@@ -138,17 +148,17 @@
                               <TableColumn fx:id="colLigaId" text="ID" />
                               <TableColumn fx:id="colLigaNombre" text="Nombre" />
                               <TableColumn fx:id="colLigaFecha" text="Fecha inicio" />
-                              <TableColumn fx:id="colLigaOrganizador" text="Organizador" />
                               <TableColumn fx:id="colLigaEstado" text="Estado" />
                               <TableColumn fx:id="colLigaCategoria" text="Categoría" />
                               <TableColumn fx:id="colLigaJornadas" text="Jornadas" />
                               <TableColumn fx:id="colLigaArbitros" text="Árbitros" />
+                              <TableColumn fx:id="colLigaCosto" text="Costo est." />
                            </columns>
                            <columnResizePolicy>
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                            <placeholder>
-                              <Label text="No hay torneos de liga registrados." />
+                              <Label text="No tienes torneos de liga registrados." />
                            </placeholder>
                         </TableView>
                      </content>
@@ -161,17 +171,17 @@
                               <TableColumn fx:id="colRelId" text="ID" />
                               <TableColumn fx:id="colRelNombre" text="Nombre" />
                               <TableColumn fx:id="colRelFecha" text="Fecha inicio" />
-                              <TableColumn fx:id="colRelOrganizador" text="Organizador" />
                               <TableColumn fx:id="colRelEstado" text="Estado" />
                               <TableColumn fx:id="colRelCategoria" text="Categoría" />
                               <TableColumn fx:id="colRelCanchas" text="Canchas" />
                               <TableColumn fx:id="colRelHoras" text="Horas por cancha" />
+                              <TableColumn fx:id="colRelCosto" text="Costo est." />
                            </columns>
                            <columnResizePolicy>
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                            <placeholder>
-                              <Label text="No hay torneos relámpago registrados." />
+                              <Label text="No tienes torneos relámpago registrados." />
                            </placeholder>
                         </TableView>
                      </content>
@@ -184,8 +194,8 @@
                <children>
                   <Label fx:id="lblMensaje" textFill="RED" />
                   <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnEditar" prefWidth="125.0" text="Editar" />
-                  <Button fx:id="btnBorrar" prefWidth="125.0" text="Borrar" />
+                  <Button fx:id="btnEditar" onAction="#onEditar" prefWidth="125.0" text="Editar" />
+                  <Button fx:id="btnBorrar" onAction="#onBorrar" prefWidth="125.0" text="Borrar" />
                </children>
             </HBox>
          </children>
