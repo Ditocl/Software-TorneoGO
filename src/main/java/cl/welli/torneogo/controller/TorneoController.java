@@ -110,7 +110,7 @@ public class TorneoController implements Initializable {
         cargarRelampagos();
         labelSesion();
 
-        cbTipo.getItems().addAll("Liga", "Relámpago");
+        cbTipo.getItems().addAll("LIGA", "RELAMPAGO");
         cbEstado.getItems().addAll(Estado.values());
         cbCategoria.getItems().addAll(Categoria.values());
 
