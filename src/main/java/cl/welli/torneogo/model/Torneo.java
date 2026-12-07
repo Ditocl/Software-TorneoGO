@@ -48,8 +48,4 @@ public abstract class Torneo {
     public abstract double calcularCosto();
     public abstract String getTipo();
 
-    public boolean perteneceA(Organizador o) {
-        return this.organizador.equals(o.id_org);
-    }
-
 }
