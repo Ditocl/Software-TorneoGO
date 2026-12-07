@@ -163,6 +163,9 @@ public class TorneoDAOMySQL implements TorneoDAO {
         ResultSet rs = ps.executeQuery()) {
             rs.next();
             String ultimo_id = rs.getString(1);
+            if (ultimo_id == null) {
+                return "TOR-0001";
+            }
             int numeros = Integer.parseInt(ultimo_id.replace("TOR-", ""));
             return String.format("TOR-%04d",numeros+1);
 
