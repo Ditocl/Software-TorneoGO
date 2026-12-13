@@ -23,6 +23,7 @@ import java.sql.Date;
 import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -32,8 +33,10 @@ public class TorneoController implements Initializable {
 
     private TorneoRepository torRepo = new TorneoRepository();
 
-    private ObservableList<Torneo> torneosRelampago = FXCollections.observableArrayList(torRepo.getTorneos(org).get(1));
-    private ObservableList<Torneo> torneosLiga = FXCollections.observableArrayList(torRepo.getTorneos(org).get(0));
+
+    private List<List<Torneo>> Torneos = torRepo.getTorneos(org);
+    private ObservableList<Torneo> torneosRelampago = FXCollections.observableArrayList(Torneos.get(1));
+    private ObservableList<Torneo> torneosLiga = FXCollections.observableArrayList(Torneos.get(0));
 
     @FXML
     private TextField buscador;
