@@ -20,7 +20,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="720.0" prefWidth="1250.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.welli.torneogo.controller.TorneoController">
+<BorderPane prefHeight="720.0" prefWidth="1250.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.welli.torneogo.controller.TorneoController">
 
    <top>
       <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #263238;">
@@ -42,11 +42,26 @@
             <Insets bottom="15.0" left="15.0" right="10.0" top="15.0" />
          </BorderPane.margin>
          <content>
-            <VBox spacing="10.0">
+            <VBox prefHeight="388.0" prefWidth="600.0" spacing="10.0">
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
                <children>
+                  <TitledPane collapsible="false" prefHeight="113.0" prefWidth="478.0" text="Buscar">
+                     <content>
+                        <TextField fx:id="buscador" prefHeight="0.0" prefWidth="476.0">
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                        </TextField>
+                     </content>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </TitledPane>
 
 
                   <TitledPane collapsible="false" text="Datos del Torneo">
@@ -123,9 +138,12 @@
                      </content>
                   </TitledPane>
 
-                  <Button fx:id="btnGuardar" onAction="#onGuardar" defaultButton="true" maxWidth="Infinity" text="Agregar Torneo" />
-                  <Button fx:id="btnLimpiar" onAction="#onLimpiar" maxWidth="Infinity" text="Limpiar" />
+                  <Button fx:id="btnGuardar" defaultButton="true" maxWidth="Infinity" onAction="#onGuardar" text="Agregar Torneo" />
+                  <Button fx:id="btnLimpiar" maxWidth="Infinity" onAction="#onLimpiar" text="Limpiar" />
                </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
             </VBox>
          </content>
       </ScrollPane>

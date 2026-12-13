@@ -34,6 +34,9 @@ public class TorneoController implements Initializable {
 
     private ObservableList<Torneo> torneosRelampago = FXCollections.observableArrayList(torRepo.getTorneos(org).get(1));
     private ObservableList<Torneo> torneosLiga = FXCollections.observableArrayList(torRepo.getTorneos(org).get(0));
+
+    @FXML
+    private TextField buscador;
     @FXML
     private TableView<Torneo> tblLiga;
     @FXML
@@ -119,6 +122,10 @@ public class TorneoController implements Initializable {
         cbEstado.getItems().addAll(Estado.values());
         cbCategoria.getItems().addAll(Categoria.values());
 
+        buscador.textProperty().addListener((_, _, textoNuevo) -> {
+            buscar(textoNuevo);
+        });
+
         dpFechaInicio.setDayCellFactory(dp -> new DateCell() {
             @Override
             public void updateItem(LocalDate item, boolean empty) {
@@ -128,6 +135,25 @@ public class TorneoController implements Initializable {
         });
 
         cbTipo.valueProperty().addListener(e -> mostrarOpcionesTipo(cbTipo.getValue()));
+    }
+
+    private void buscar(String texto) {
+        ObservableList<Torneo> TLiga = FXCollections.observableArrayList();
+        ObservableList<Torneo> TRelampago = FXCollections.observableArrayList();
+        System.out.println(texto + texto.isEmpty());
+        if (texto.isEmpty()) {tblLiga.setItems(torneosLiga); tblRelampago.setItems(torneosRelampago); return;}
+        for (Torneo t : torneosLiga) {
+            if ((t.getNombre().toLowerCase()).contains(texto.toLowerCase().trim())) {
+                TLiga.add(t);
+            }
+        }
+        for (Torneo t : torneosRelampago) {
+            if (t.getNombre().contains(texto)) {
+                TRelampago.add(t);
+            }
+        }
+        tblLiga.setItems(TLiga);
+        tblRelampago.setItems(TRelampago);
     }
 
     private void labelSesion() {
@@ -336,4 +362,5 @@ public class TorneoController implements Initializable {
             System.out.println("Error al cambiar vista " + e);
         }
     }
+
 }
