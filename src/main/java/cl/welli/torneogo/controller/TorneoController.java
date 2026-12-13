@@ -140,7 +140,6 @@ public class TorneoController implements Initializable {
     private void buscar(String texto) {
         ObservableList<Torneo> TLiga = FXCollections.observableArrayList();
         ObservableList<Torneo> TRelampago = FXCollections.observableArrayList();
-        System.out.println(texto + texto.isEmpty());
         if (texto.isEmpty()) {tblLiga.setItems(torneosLiga); tblRelampago.setItems(torneosRelampago); return;}
         for (Torneo t : torneosLiga) {
             if ((t.getNombre().toLowerCase()).contains(texto.toLowerCase().trim())) {
@@ -148,7 +147,7 @@ public class TorneoController implements Initializable {
             }
         }
         for (Torneo t : torneosRelampago) {
-            if (t.getNombre().contains(texto)) {
+            if ((t.getNombre().toLowerCase()).contains(texto.toLowerCase().trim())) {
                 TRelampago.add(t);
             }
         }
