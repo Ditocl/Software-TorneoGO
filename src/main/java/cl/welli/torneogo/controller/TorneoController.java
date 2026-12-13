@@ -310,6 +310,8 @@ public class TorneoController implements Initializable {
         return new TRelampago(id, nombre, fecha, org.getId_org(), estado, categoria, canchas, horas);
     }
 
+
+    /** Valida un numero especifico */
     private int leerNumero(String texto, String campo) throws DatoInvalidoException {
         try {
             return Integer.parseInt(texto.trim());
@@ -317,7 +319,7 @@ public class TorneoController implements Initializable {
             throw new DatoInvalidoException(campo + " deben ser un número");
         }
     }
-
+    /** Valida un rango */
     private int leerNumero(String texto, String campo, int min, int max) throws DatoInvalidoException {
         int numero = leerNumero(texto, campo);
         if (numero < min || numero > max) {
