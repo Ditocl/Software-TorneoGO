@@ -31,12 +31,12 @@ public class TorneoController implements Initializable {
 
     public static Organizador org;
 
-    private TorneoRepository torRepo = new TorneoRepository();
+    private final TorneoRepository torRepo = new TorneoRepository();
 
 
-    private List<List<Torneo>> Torneos = torRepo.getTorneos(org);
-    private ObservableList<Torneo> torneosRelampago = FXCollections.observableArrayList(Torneos.get(1));
-    private ObservableList<Torneo> torneosLiga = FXCollections.observableArrayList(Torneos.get(0));
+    private final List<List<Torneo>> Torneos = torRepo.getTorneos(org);
+    private final ObservableList<Torneo> torneosRelampago = FXCollections.observableArrayList(Torneos.get(1));
+    private final ObservableList<Torneo> torneosLiga = FXCollections.observableArrayList(Torneos.getFirst());
 
     @FXML
     private TextField buscador;
