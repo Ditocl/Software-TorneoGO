@@ -282,10 +282,12 @@ public class TorneoController implements Initializable {
             return;
         }
         try {
-            torRepo.borrar(sel);
-            refrescarTablas();
-            onLimpiar(actionEvent);
-            lblMensaje.setText("Torneo borrado");
+            if (ventanaConfirmar("Confirmar eliminación de torneo", "¿Estás seguro que deseas eliminar este torneo?","Esta acción no se puede deshacer.")) {
+                torRepo.borrar(sel);
+                refrescarTablas();
+                onLimpiar(actionEvent);
+                lblMensaje.setText("Torneo borrado");
+            }
         } catch (SQLException e) {
             lblMensaje.setText("Error en la base de datos");
         }
@@ -356,10 +358,26 @@ public class TorneoController implements Initializable {
         return numero;
     }
 
+    private boolean ventanaConfirmar(String titulo, String texto, String advertencia) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+
+        alert.setTitle(titulo);
+        alert.setHeaderText(texto);
+        alert.setContentText(advertencia);
+
+        ButtonType btnSi = new ButtonType("Confirmar");
+        ButtonType btnNo = new ButtonType("Cancelar");
+
+        alert.getButtonTypes().setAll(btnSi,btnNo);
+
+        return alert.showAndWait().orElse(btnNo) == btnSi;
+    };
+
 
     public void onCerrarSesion(ActionEvent actionEvent) {
         try {
-            Vista.cambiarVista(tblLiga,"vista-login.fxml");
+            if (ventanaConfirmar("Cerrar sesión", "¿Estás seguro que deseas cerrar sesión?", "")) {
+            Vista.cambiarVista(tblLiga,"vista-login.fxml");}
         } catch (Exception e) {
             System.out.println("Error al cambiar vista " + e);
         }
